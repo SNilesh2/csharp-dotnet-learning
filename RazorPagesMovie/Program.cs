@@ -5,6 +5,11 @@ var connectionString = builder.Configuration.GetConnectionString("RazorPagesMovi
 
 builder.Services.AddDbContext<RazorPagesMovieContext>(options => options.UseSqlServer(connectionString));
 
+
+// Add Validation Services
+builder.Services.AddValidation();
+
+
 // Add services to the container.
 builder.Services.AddRazorPages();
 
