@@ -1,58 +1,65 @@
+using ContosoUniversity.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
-using ContosoUniversity.Models;
-using ContosoUniversity.Data;
+using System.Linq;
+using System.Threading.Tasks;
 
-namespace ContosoUniversity.Pages.Instructors;
-
-public class DeleteModel : PageModel
+namespace ContosoUniversity.Pages.Instructors
 {
-    private readonly SchoolContext _context;
-
-    public DeleteModel(SchoolContext context)
+    public class DeleteModel : PageModel
     {
-        _context = context;
-    }
+        private readonly ContosoUniversity.Data.SchoolContext _context;
 
-    [BindProperty]
-    public Instructor Instructor { get; set; } = default!;
-
-    public async Task<IActionResult> OnGetAsync(int? id)
-    {
-        if (id is null)
+        public DeleteModel(ContosoUniversity.Data.SchoolContext context)
         {
-            return NotFound();
+            _context = context;
         }
 
-        var instructor = await _context.Instructors.FirstOrDefaultAsync(m => m.ID == id);
-        if (instructor is null)
+        [BindProperty]
+        public Instructor Instructor { get; set; }
+
+        public async Task<IActionResult> OnGetAsync(int? id)
         {
-            return NotFound();
-        }
-        else
-        {
-            Instructor = instructor;
+            if (id == null)
+            {
+                return NotFound();
+            }
+
+            Instructor = await _context.Instructors.FirstOrDefaultAsync(m => m.ID == id);
+
+            if (Instructor == null)
+            {
+                return NotFound();
+            }
+            return Page();
         }
 
-        return Page();
-    }
-
-    public async Task<IActionResult> OnPostAsync(int? id)
-    {
-        if (id is null)
+        public async Task<IActionResult> OnPostAsync(int? id)
         {
-            return NotFound();
-        }
+            if (id == null)
+            {
+                return NotFound();
+            }
 
-        var instructor = await _context.Instructors.FindAsync(id);
-        if (instructor != null)
-        {
-            Instructor = instructor;
-            _context.Instructors.Remove(Instructor);
+            Instructor instructor = await _context.Instructors
+                .Include(i => i.Courses)
+                .SingleAsync(i => i.ID == id);
+
+            if (instructor == null)
+            {
+                return RedirectToPage("./Index");
+            }
+
+            var departments = await _context.Departments
+                .Where(d => d.InstructorID == id)
+                .ToListAsync();
+            departments.ForEach(d => d.InstructorID = null);
+
+            _context.Instructors.Remove(instructor);
+
             await _context.SaveChangesAsync();
+            return RedirectToPage("./Index");
         }
-
-        return RedirectToPage("./Index");
     }
 }

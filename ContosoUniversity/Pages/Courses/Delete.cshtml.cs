@@ -25,7 +25,10 @@ public class DeleteModel : PageModel
             return NotFound();
         }
 
-        var course = await _context.Courses.FirstOrDefaultAsync(m => m.CourseID == id);
+        var course = await _context.Courses
+            .AsNoTracking()
+            .Include(c => c.Department)
+            .FirstOrDefaultAsync(m => m.CourseID == id);
         if (course is null)
         {
             return NotFound();

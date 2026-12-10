@@ -11,6 +11,12 @@
     <h4>Course</h4>
     <hr />
     <dl class="row">
+        <dt class="col-sm-2">
+            @Html.DisplayNameFor(model => model.Course.CourseID)
+        </dt>
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Course.CourseID)
+        </dd>
         <dt class = "col-sm-2">
             @Html.DisplayNameFor(model => model.Course.Title)
         </dt>
@@ -23,29 +29,11 @@
         <dd class = "col-sm-10">
             @Html.DisplayFor(model => model.Course.Credits)
         </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Course.DepartmentID)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Course.DepartmentID)
-        </dd>
-        <dt class = "col-sm-2">
+        <dt class="col-sm-2">
             @Html.DisplayNameFor(model => model.Course.Department)
         </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Course.Department)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Course.Enrollments)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Course.Enrollments)
-        </dd>
-        <dt class = "col-sm-2">
-            @Html.DisplayNameFor(model => model.Course.Instructors)
-        </dt>
-        <dd class = "col-sm-10">
-            @Html.DisplayFor(model => model.Course.Instructors)
+        <dd class="col-sm-10">
+            @Html.DisplayFor(model => model.Course.Department.Name)
         </dd>
     </dl>
 </div>

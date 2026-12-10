@@ -14,6 +14,11 @@
         <form method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             <div class="form-group">
+                <label asp-for="Course.CourseID" class="control-label"></label>
+                <input asp-for="Course.CourseID" class="form-control" />
+                <span asp-validation-for="Course.CourseID" class="text-danger"></span>
+            </div>
+            <div class="form-group">
                 <label asp-for="Course.Title" class="control-label"></label>
                 <input asp-for="Course.Title" class="form-control" />
                 <span asp-validation-for="Course.Title" class="text-danger"></span>
@@ -24,24 +29,12 @@
                 <span asp-validation-for="Course.Credits" class="text-danger"></span>
             </div>
             <div class="form-group">
-                <label asp-for="Course.DepartmentID" class="control-label"></label>
-                <input asp-for="Course.DepartmentID" class="form-control" />
-                <span asp-validation-for="Course.DepartmentID" class="text-danger"></span>
-            </div>
-            <div class="form-group">
                 <label asp-for="Course.Department" class="control-label"></label>
-                <input asp-for="Course.Department" class="form-control" />
-                <span asp-validation-for="Course.Department" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Course.Enrollments" class="control-label"></label>
-                <input asp-for="Course.Enrollments" class="form-control" />
-                <span asp-validation-for="Course.Enrollments" class="text-danger"></span>
-            </div>
-            <div class="form-group">
-                <label asp-for="Course.Instructors" class="control-label"></label>
-                <input asp-for="Course.Instructors" class="form-control" />
-                <span asp-validation-for="Course.Instructors" class="text-danger"></span>
+                <select asp-for="Course.DepartmentID" class="form-control"
+                        asp-items="@Model.DepartmentNameSL">
+                    <option value="">-- Select Department --</option>
+                </select>
+                <span asp-validation-for="Course.DepartmentID" class="text-danger" />
             </div>
             <div class="form-group">
                 <input type="submit" value="Create" class="btn btn-primary" />
